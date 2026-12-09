@@ -83,7 +83,10 @@ dd { margin: 0; color: #4d4a4b; }
 .more a { color: #0d5652; }
 
 /* Evening, then night */
-.dusk { --sea: max(1400px, min(134vw, 2200px)); position: relative; padding-top: clamp(56px, 6vw, 96px); text-align: center; color: var(--ink); background: #0c2127 url(assets/sunset.webp) center top / var(--sea) auto no-repeat; }
+.dusk { --sea: max(1400px, min(134vw, 2200px)); position: relative; padding-top: clamp(56px, 6vw, 96px); text-align: center; color: var(--ink);
+  /* The afternoon's colour melts into the sky, so there's no line where the picture starts. */
+  background: linear-gradient(rgb(253 218 168 / 1) 0%, rgb(253 218 168 / 0.957) 12%, rgb(253 218 168 / 0.844) 25%, rgb(253 218 168 / 0.684) 38%, rgb(253 218 168 / 0.5) 50%, rgb(253 218 168 / 0.316) 62%, rgb(253 218 168 / 0.156) 75%, rgb(253 218 168 / 0.043) 88%, rgb(253 218 168 / 0) 100%) center top / 100% calc(var(--sea) * .235) no-repeat,
+    #0c2127 url(assets/sunset.webp) center top / var(--sea) auto no-repeat; }
 .dusk::before { content: ""; position: absolute; inset: auto 0 0; height: 280px; background: linear-gradient(transparent, #091a1f); }
 .dusk .wrap { position: relative; }
 .dusk p { max-width: 23em; margin: 16px auto 44px; font-size: 20px; }
