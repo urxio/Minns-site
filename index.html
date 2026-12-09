@@ -2,95 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minns — Won’t Let You Forget</title>
-<meta name="description" content="Minns is an iPhone reminder app that won't let you forget. Type or say a reminder the way you'd write it, and it rings when it's due and follows up until it's done. No account, everything stays on your phone.">
-<meta name="theme-color" content="#eef6f3">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minns: Won’t Let You Forget</title>
+<meta name="description" content="Minns is an iPhone reminder app that won’t let you forget. Type or say a reminder the way you’d say it, and it rings when it’s due and follows up until it’s done. No account, no ads, no tracking.">
+<meta name="theme-color" content="#a9ccee">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<link rel="preload" href="fonts/Quicksand-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="wrap">
-  <header class="site">
-    <a class="brand" href="./"><img src="icon.png" alt="" width="40" height="40">Minns</a>
-    <nav class="site"><a href="#features">Features</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
-  </header>
+<body class="home">
+<header class="site wrap">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="40" height="40">Minns</a>
+  <nav><a class="wide" href="#features">Features</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+</header>
 
-  <section class="hero">
-    <div>
-      <p class="eyebrow">Reminders for iPhone</p>
-      <h1>Won’t let you forget.</h1>
-      <p class="lede">Write a reminder the way you'd say it. Minns works out the time, rings when it's due, and follows up until it's done. Calm to use, hard to ignore.</p>
-      <a class="badge" href="https://apps.apple.com/app/id6821147412">Download on the App Store</a>
-      <p class="note">No account. No ads. Everything stays on your iPhone.</p>
-    </div>
-    <div class="phone"><img src="assets/focus.png" width="780" height="1690" alt="Minns's Focus screen showing one reminder, Pick up the dry cleaning, with Done and Reschedule buttons"></div>
-  </section>
-</div>
-
-<section class="band wash" id="features">
+<main>
+<section class="hero">
   <div class="wrap">
-    <div class="feature">
-      <div class="copy">
-        <p class="eyebrow">Focus</p>
-        <h2>One thing at a time.</h2>
-        <p>Focus shows the next thing that needs you, big and clear. Mark it done with a tap, or move it to later with a few words like “Friday 3pm” or “in 2 hours”.</p>
-      </div>
-      <div class="phone"><img src="assets/day.png" width="780" height="1690" loading="lazy" alt="Your day timeline with two of five reminders done, the dry cleaning up next, a place reminder and tomorrow below"></div>
-    </div>
+    <h1>Won’t let you forget.</h1>
+    <p class="lede">Write a reminder the way you’d say it. Minns rings when it’s due and follows up until it’s done.</p>
+    <a class="button" href="https://apps.apple.com/app/id6821147412">Download on the App Store</a>
+    <p class="note">No account. No ads. No tracking.</p>
+  </div>
+  <div class="stage">
+    <img class="wave" src="assets/wave.webp" width="3200" height="1344" alt="">
+    <div class="phone"><img src="assets/focus.jpg" width="782" height="1690" alt="The Focus screen in Minns: Pick up the dry cleaning, in 48 minutes, with Done and Reschedule buttons"></div>
+  </div>
+</section>
 
-    <div class="feature flip">
-      <div class="copy">
-        <p class="eyebrow">Natural entry</p>
-        <h2>Type it. Or say it.</h2>
-        <p>“Water the plants every Mon, Wed and Fri at 8am.” Minns picks out the title, the time and the repeat. Use the microphone if you'd rather talk, and typing always works too.</p>
-      </div>
-      <div class="phone"><img src="assets/compose.png" width="780" height="1690" loading="lazy" alt="The add sheet over Focus with the text 'Water the plants every Mon, Wed and Fri at 8am' understood as a repeating reminder"></div>
+<section class="try" id="features">
+  <div class="wrap two">
+    <div>
+      <h2>One thing at a time.</h2>
+      <p>Focus shows the next thing that needs you, big and clear. Swipe left when it’s done, right for another time.</p>
+      <p class="hint">Go on, try it on this card.</p>
     </div>
-
-    <div class="feature">
-      <div class="copy">
-        <p class="eyebrow">Brain dump</p>
-        <h2>A place for everything else.</h2>
-        <p>Not everything needs a time. Drop thoughts, links, photos and files into Brain dump, from the app or the Share button anywhere on your iPhone. Minns sorts them into Home, Work, Errands, People and more, and nothing becomes a reminder until you say so.</p>
-      </div>
-      <div class="phone"><img src="assets/brain-dump.png" width="780" height="1690" loading="lazy" alt="Brain dump titled On your mind, with seven sorted thoughts and links and a prompt to review four that read like things to do"></div>
-    </div>
-
-    <div class="feature flip">
-      <div class="copy">
-        <p class="eyebrow">Wind down</p>
-        <h2>End the day lighter.</h2>
-        <p>At the end of Your day, Wind down shows what you got done and lets you move anything left over to tomorrow morning in one go.</p>
-      </div>
-      <div class="phone"><img src="assets/wind-down.png" width="780" height="1690" loading="lazy" alt="Wind down at night: You took care of four things today, with one reminder moving to tomorrow"></div>
+    <div class="deck" id="deck">
+      <i class="peek two-back"></i><i class="peek"></i>
+      <article class="card" id="card">
+        <p class="when" id="when">Today · 5:00 PM</p>
+        <h3 id="what">Call Mom</h3>
+        <div class="actions">
+          <button class="done" type="button" id="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Done</button>
+          <button class="later" type="button" id="later">Reschedule</button>
+        </div>
+      </article>
+      <p class="said" id="said" role="status"></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="say">
+  <div class="wrap">
+    <h2>Say it your way.</h2>
+    <p class="sub">Type it or say it out loud. Minns works out the what, the when and the how often.</p>
+    <div class="field"><span id="typed">Water the plants every Mon, Wed and Fri at 8am</span><i class="caret"></i></div>
+    <div class="read" id="read"><b>Water the plants</b><span>Mon, Wed and Fri</span><span>8:00 AM</span></div>
+  </div>
+</section>
+
+<section class="pair">
+  <div class="wrap two">
+    <div class="phone"><img src="assets/brain-dump.jpg" width="782" height="1690" loading="lazy" alt="Brain dump, titled On your mind, with sorted thoughts and a packing checklist"></div>
+    <div>
+      <h2>A place for everything else.</h2>
+      <p>Not everything needs a time. Drop thoughts, links, photos and files into Brain dump, from the app or the Share button anywhere on your iPhone.</p>
+      <p>Minns sorts them for you, and nothing becomes a reminder until you say so.</p>
+    </div>
+  </div>
+  <div class="wrap two flip">
+    <div>
+      <h2>Your whole day, in order.</h2>
+      <p>What’s done, what’s next and what can wait, on one calm line.</p>
+      <p>Place reminders fit in too. “Buy milk when I leave work” rings as you head out.</p>
+    </div>
+    <div class="phone"><img src="assets/day.jpg" width="782" height="1690" loading="lazy" alt="Your day: two of six reminders done, with Pick up the dry cleaning up next"></div>
+  </div>
+</section>
+
+<section class="more">
   <div class="wrap">
     <h2>Calm to use. Hard to ignore.</h2>
-    <div class="grid">
-      <div class="card"><h3>Repeats that fit life</h3><p>Daily, weekly, the first Thursday of the month, every few days, or counted from when you last did it.</p></div>
-      <div class="card"><h3>Gentle follow-ups</h3><p>Mark a reminder Important and it nudges again if you haven't dealt with it. It stays silent overnight.</p></div>
-      <div class="card"><h3>Snooze in a press</h3><p>Hold a notification to move it to later today, tomorrow or next week, or type a time in your own words.</p></div>
-      <div class="card"><h3>Lock Screen countdown</h3><p>A Live Activity counts down to a timed reminder, with Complete and “In an hour” right there.</p></div>
-      <div class="card"><h3>Early heads-up</h3><p>Get a nudge 5, 15 or 30 minutes, an hour or a day before.</p></div>
-      <div class="card"><h3>Private by design</h3><p>No account, no servers, no tracking. Your reminders live on your iPhone. <a href="privacy.html">Read the privacy policy</a>.</p></div>
-    </div>
+    <dl>
+      <div><dt>Gentle follow-ups</dt><dd>Mark a reminder Important and it nudges again if you haven’t dealt with it. It stays silent overnight.</dd></div>
+      <div><dt>Repeats that fit life</dt><dd>Weekdays, the first Thursday of the month, every few days, or counted from when you last did it.</dd></div>
+      <div><dt>Snooze in a press</dt><dd>Hold a notification to move it, or type a time in your own words.</dd></div>
+      <div><dt>Lock Screen countdown</dt><dd>See what’s coming up and tick it off without opening the app.</dd></div>
+      <div><dt>Early heads-up</dt><dd>Get a nudge from 5 minutes to a day before.</dd></div>
+      <div><dt>Private by design</dt><dd>No account, no servers, no tracking. <a href="privacy.html">Read the privacy policy</a>.</dd></div>
+    </dl>
   </div>
 </section>
 
-<div class="wrap">
-  <footer class="site">
-    <a href="privacy.html">Privacy</a><a href="support.html">Support</a>
-    <p style="margin-top:16px">© 2026 Minns. Made for iPhone. Apple, iPhone and App Store are trademarks of Apple Inc.</p>
-  </footer>
-</div>
+<section class="dusk">
+  <div class="wrap">
+    <h2>End the day lighter.</h2>
+    <p>Wind down shows what you got done, and moves what’s left to tomorrow in one go.</p>
+    <div class="crop"><div class="phone"><img src="assets/wind-down.jpg" width="782" height="1690" loading="lazy" alt="Wind down at night: You took care of five things today"></div></div>
+  </div>
+</section>
+
+<section class="night">
+  <div class="wrap">
+    <img src="icon.png" width="88" height="88" alt="">
+    <h2>Less to hold in your head.</h2>
+    <a class="button light" href="https://apps.apple.com/app/id6821147412">Download on the App Store</a>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+  <p>© 2026 Minns. Made for iPhone. Apple, iPhone and App Store are trademarks of Apple Inc.</p>
+</div></footer>
+<script src="site.js" defer></script>
 </body>
 </html>
