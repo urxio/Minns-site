@@ -63,11 +63,60 @@
   }, { threshold: .2 }).observe(document.querySelector('.say'));
 
   // The wave drifts a little slower than the page.
-  const wave = document.querySelector('.wave');
+  const wave = document.querySelector('.wave'), stage = wave.parentNode;
   let queued = false;
   addEventListener('scroll', () => {
     if (queued || scrollY > 1800) return;
     queued = true;
-    requestAnimationFrame(() => { wave.style.setProperty('--drift', scrollY * .12 + 'px'); queued = false; });
+    requestAnimationFrame(() => { stage.style.setProperty('--drift', scrollY * .12 + 'px'); queued = false; });
   }, { passive: true });
+
+  // And it rolls: the same picture, bent by a slow swell that travels through the cards.
+  // Without WebGL, the still picture stays.
+  const roll = () => {
+    const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl2', { antialias: false, depth: false });
+    if (!gl) return;
+    const program = gl.createProgram();
+    const add = (kind, code) => { const s = gl.createShader(kind); gl.shaderSource(s, '#version 300 es\n' + code); gl.compileShader(s); gl.attachShader(program, s); };
+    add(gl.VERTEX_SHADER, `out vec2 p;
+      void main() { p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; gl_Position = vec4(p.x * 2. - 1., 1. - p.y * 2., 0, 1); }`);
+    add(gl.FRAGMENT_SHADER, `precision highp float;
+      uniform sampler2D picture; uniform float t, swell; in vec2 p; out vec4 color;
+      void main() {
+        float a = 6.2832 * (p.x * .85 - t / 9.), b = 6.2832 * (p.x * 1.6 - t / 6.5);
+        color = texture(picture, p + swell * vec2(.005 * cos(a), .05 * sin(a) + .016 * sin(b)));
+      }`);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wave);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    const time = gl.getUniformLocation(program, 't'), swell = gl.getUniformLocation(program, 'swell');
+
+    let t = 0, last = 0, frame = 0;
+    const draw = now => {
+      frame = requestAnimationFrame(draw);
+      t += Math.min(now - last, 50) / 1000; // No jump after a pause.
+      last = now;
+      const width = Math.min(3200, Math.round(wave.offsetWidth * Math.min(devicePixelRatio, 2)));
+      if (canvas.width !== width) { canvas.width = width; canvas.height = Math.round(width * .42); gl.viewport(0, 0, canvas.width, canvas.height); }
+      const k = Math.min(t / 3, 1);
+      gl.uniform1f(time, t);
+      gl.uniform1f(swell, k * k * (3 - 2 * k)); // Starts from the still picture.
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      wave.style.visibility = 'hidden';
+    };
+    canvas.className = 'wave';
+    canvas.setAttribute('aria-hidden', 'true');
+    wave.after(canvas);
+    const watch = new IntersectionObserver(([e]) => { cancelAnimationFrame(frame); if (e.isIntersecting) frame = requestAnimationFrame(draw); });
+    watch.observe(canvas);
+    canvas.addEventListener('webglcontextlost', () => { watch.disconnect(); cancelAnimationFrame(frame); canvas.remove(); wave.style.visibility = ''; });
+  };
+  wave.decode().then(roll).catch(() => {});
 })();

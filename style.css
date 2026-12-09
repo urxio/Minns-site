@@ -34,12 +34,11 @@ h1 { font-size: clamp(50px, 9.4vw, 124px); letter-spacing: -.045em; }
 .lede { max-width: 31em; margin: 22px auto 28px; font-size: clamp(18px, 1.7vw, 21px); color: #2f444e; }
 .note { margin: 16px 0 0; font-size: 15px; color: #3b515b; }
 .stage { position: relative; margin-top: 44px; padding-bottom: 110px; }
-.wave { position: absolute; left: 50%; top: -9vw; width: max(112vw, 1250px); max-width: none; transform: translate(-50%, var(--drift, 0)); }
+.wave { position: absolute; pointer-events: none; left: 50%; top: -9vw; width: max(112vw, 1250px); max-width: none; transform: translate(-50%, var(--drift, 0)); }
 .stage .phone { position: relative; width: min(330px, 74vw); margin: 0 auto; }
 
-.phone { width: min(320px, 78vw); margin-inline: auto; padding: 10px; border-radius: 54px; background: #101517; box-shadow: inset 0 0 0 2px #56605f, 0 50px 80px -34px rgba(22, 48, 66, .5), 0 10px 24px -10px rgba(22, 48, 66, .3); position: relative; }
+.phone { width: min(320px, 78vw); margin-inline: auto; padding: 10px; border-radius: 54px; background: #fff; box-shadow: inset 0 0 0 1px rgba(27, 43, 51, .08), inset 0 -3px 6px rgba(27, 43, 51, .07), 0 50px 80px -34px rgba(22, 48, 66, .5), 0 10px 24px -10px rgba(22, 48, 66, .3); position: relative; }
 .phone img { width: 100%; border-radius: 44px; }
-.phone::before { content: ""; position: absolute; top: 17px; left: 50%; width: 25%; height: 20px; border-radius: 99px; background: #07090a; transform: translateX(-50%); }
 
 /* Two columns */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 110px); align-items: center; }
@@ -90,8 +89,8 @@ dd { margin: 0; color: #4d4a4b; }
 .dusk::before { content: ""; position: absolute; inset: auto 0 0; height: 280px; background: linear-gradient(transparent, #091a1f); }
 .dusk .wrap { position: relative; }
 .dusk p { max-width: 23em; margin: 16px auto 44px; font-size: 20px; }
-.crop { overflow: hidden; }
-.crop .phone { margin-bottom: -48px; box-shadow: inset 0 0 0 2px #56605f; }
+.crop { overflow: hidden; -webkit-mask: linear-gradient(#000 calc(100% - 200px), transparent); mask: linear-gradient(#000 calc(100% - 200px), transparent); }
+.crop .phone { margin-bottom: -48px; box-shadow: inset 0 0 0 1px rgba(27, 43, 51, .08); }
 .night { padding: clamp(90px, 10vw, 140px) 0; text-align: center; color: #f3eee6; background: #091a1f; }
 .night img { margin: 0 auto 28px; }
 .night h2 { margin-bottom: 34px; }
