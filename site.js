@@ -71,21 +71,37 @@
     requestAnimationFrame(() => { stage.style.setProperty('--drift', scrollY * .12 + 'px'); queued = false; });
   }, { passive: true });
 
-  // And it rolls: the same picture, bent by a slow swell that travels through the cards.
-  // Without WebGL, the still picture stays.
+  // And the cards travel along it, left to right, over a slow swell. It's one still picture: every card
+  // glides to the next card's place, fading into the card that was there, and then it starts over.
+  // The path is the one the 3D scene was built with. Without WebGL, the still picture stays.
   const roll = () => {
     const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl2', { antialias: false, depth: false });
     if (!gl) return;
     const program = gl.createProgram();
     const add = (kind, code) => { const s = gl.createShader(kind); gl.shaderSource(s, '#version 300 es\n' + code); gl.compileShader(s); gl.attachShader(program, s); };
-    add(gl.VERTEX_SHADER, `out vec2 p;
-      void main() { p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; gl_Position = vec4(p.x * 2. - 1., 1. - p.y * 2., 0, 1); }`);
-    add(gl.FRAGMENT_SHADER, `precision highp float;
-      uniform sampler2D picture; uniform float t, swell; in vec2 p; out vec4 color;
+    add(gl.VERTEX_SHADER, `uniform float t, swell, shift; out vec2 from, to; out float fade;
+      // Where the front edge of card i lands in the picture; v runs from its bottom (-1) to its top (1).
+      vec2 edge(float i, float v) {
+        float u = i / 103., d = u * 2. - 1., b = .12217 * sin(u * 9.), z = v * .87;
+        vec3 q = vec3(-.725, .13917 * z, .99027 * z);
+        q = vec3(q.x * cos(b) + q.z * sin(b), q.y, q.z * cos(b) - q.x * sin(b));
+        q = vec3(q.x * .5 - q.y * .86603, q.x * .86603 + q.y * .5, q.z);
+        q += vec3(d * 9.4, 1.1 * cos(d * 3.45575) + 17.9, .85 * sin(d * 3.92699) - .5);
+        float far = q.y * .99957 - q.z * .0294;
+        return vec2(.5 + 1.38889 * q.x / far, .5 - 3.30688 * (q.y * .0294 + q.z * .99957) / far);
+      }
       void main() {
-        float a = 6.2832 * (p.x * .85 - t / 9.), b = 6.2832 * (p.x * 1.6 - t / 6.5);
-        color = texture(picture, p + swell * vec2(.005 * cos(a), .05 * sin(a) + .016 * sin(b)));
+        int cell = gl_VertexID / 6, k = gl_VertexID % 6;
+        vec2 c = vec2(cell % 216, cell / 216) + vec2(k == 1 || k == 2 || k == 4, k == 2 || k == 4 || k == 5);
+        float i = c.x * .5 - 2., v = c.y * .4 - 1.6;
+        vec2 p = edge(i, v);
+        from = edge(i - shift, v); to = edge(i - shift + 1., v); fade = shift;
+        p.y -= swell * (.05 * sin(6.2832 * (p.x * .85 - t / 9.)) + .016 * sin(6.2832 * (p.x * 1.6 - t / 6.5)));
+        gl_Position = vec4(p.x * 2. - 1., 1. - p.y * 2., 0, 1);
       }`);
+    add(gl.FRAGMENT_SHADER, `precision highp float;
+      uniform sampler2D picture; in vec2 from, to; in float fade; out vec4 color;
+      void main() { color = mix(texture(picture, from), texture(picture, to), fade); }`);
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
     gl.useProgram(program);
@@ -96,19 +112,23 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    const time = gl.getUniformLocation(program, 't'), swell = gl.getUniformLocation(program, 'swell');
+    const time = gl.getUniformLocation(program, 't'), swell = gl.getUniformLocation(program, 'swell'), shift = gl.getUniformLocation(program, 'shift');
 
-    let t = 0, last = 0, frame = 0;
+    let t = 0, along = 0, last = 0, frame = 0;
     const draw = now => {
       frame = requestAnimationFrame(draw);
-      t += Math.min(now - last, 50) / 1000; // No jump after a pause.
+      const passed = Math.min(now - last, 50) / 1000; // No jump after a pause.
+      t += passed;
       last = now;
       const width = Math.min(3200, Math.round(wave.offsetWidth * Math.min(devicePixelRatio, 2)));
       if (canvas.width !== width) { canvas.width = width; canvas.height = Math.round(width * .42); gl.viewport(0, 0, canvas.width, canvas.height); }
-      const k = Math.min(t / 3, 1);
+      const k = Math.min(t / 3, 1), ease = k * k * (3 - 2 * k); // Starts from the still picture.
+      along = (along + passed * ease) % 1; // One card a second.
       gl.uniform1f(time, t);
-      gl.uniform1f(swell, k * k * (3 - 2 * k)); // Starts from the still picture.
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform1f(swell, ease);
+      gl.uniform1f(shift, along);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 216 * 8 * 6);
       wave.style.visibility = 'hidden';
     };
     canvas.className = 'wave';
