@@ -5,29 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Minns: Won’t Let You Forget</title>
 <meta name="description" content="Minns is an iPhone reminder app that won’t let you forget. Type it or say it. Minns sets the time, rings when it’s due, and doesn’t let the important things slide. Free, with no account, no ads and no tracking.">
-<meta name="theme-color" content="#a9ccee">
+<meta name="theme-color" content="#ffc83d">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="fonts/Quicksand-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/HostGrotesk.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
-<header class="site wrap">
-  <a class="brand" href="./"><img src="icon.png" alt="" width="40" height="40">Minns</a>
-  <nav><a class="wide" href="#features">Features</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
-</header>
-
 <main>
 <section class="hero">
+  <div class="top">
+  <header class="site wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="40" height="40">Minns</a>
+    <nav><a class="wide" href="#features">Features</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+  </header>
   <div class="wrap">
     <h1>Won’t let you forget.</h1>
     <p class="lede">Type it or say it. Minns sets the time, rings when it’s due, and doesn’t let the important things slide.</p>
     <a class="button" href="https://apps.apple.com/app/id6821147412">Download on the App Store</a>
     <p class="note">Free. No account. No ads. No tracking.</p>
   </div>
+  </div>
   <div class="stage">
-    <img class="wave" src="assets/wave.webp" width="3200" height="1344" alt="">
-    <div class="phone"><img src="assets/focus.jpg" width="782" height="1690" alt="The Focus screen in Minns: Pick up the dry cleaning, in 48 minutes, with Done and Reschedule buttons"></div>
+    <svg class="stack" viewBox="0 0 1400 540" preserveAspectRatio="none" aria-hidden="true"><path fill="#2a1f5c" d="M0 0V432Q0 488 56 488C588 488 868 368 1344 368Q1400 368 1400 312V0Z"/><path fill="#bba6ff" d="M0 0V415Q0 471 56 471C588 471 868 351 1344 351Q1400 351 1400 295V0Z"/><path fill="#ff7350" d="M0 0V398Q0 454 56 454C588 454 868 334 1344 334Q1400 334 1400 278V0Z"/><path fill="#3e8bff" d="M0 0V381Q0 437 56 437C588 437 868 317 1344 317Q1400 317 1400 261V0Z"/><path fill="#ffc83d" d="M0 0V364Q0 420 56 420C588 420 868 300 1344 300Q1400 300 1400 244V0Z"/></svg>
+    <svg class="stack small" viewBox="0 0 374 440" preserveAspectRatio="none" aria-hidden="true"><path fill="#2a1f5c" d="M0 0V340Q0 374 34 374C157 374 232 334 340 334Q374 334 374 300V0Z"/><path fill="#bba6ff" d="M0 0V329Q0 363 34 363C157 363 232 323 340 323Q374 323 374 289V0Z"/><path fill="#ff7350" d="M0 0V318Q0 352 34 352C157 352 232 312 340 312Q374 312 374 278V0Z"/><path fill="#3e8bff" d="M0 0V307Q0 341 34 341C157 341 232 301 340 301Q374 301 374 267V0Z"/><path fill="#ffc83d" d="M0 0V296Q0 330 34 330C157 330 232 290 340 290Q374 290 374 256V0Z"/></svg>
+    <div class="phone"><img src="assets/focus.jpg" width="782" height="1699" alt="The Focus screen in Minns: Pick up the dry cleaning, in 30 minutes, on top of a stack of colored sheets"></div>
   </div>
 </section>
 
@@ -40,7 +42,7 @@
     </div>
     <div class="deck" id="deck">
       <i class="peek two-back"></i><i class="peek"></i>
-      <article class="card" id="card">
+      <article class="card afternoon" id="card">
         <p class="when" id="when">Today · 5:00 PM</p>
         <h3 id="what">Call Mom</h3>
         <div class="actions">
@@ -53,7 +55,7 @@
   </div>
 </section>
 
-<section class="say">
+<section class="say sheet">
   <div class="wrap">
     <h2>Say it your way.</h2>
     <p class="sub">Type it or say it out loud. Minns works out the what, the when and the how often.</p>
@@ -64,20 +66,23 @@
 
 <section class="pair">
   <div class="wrap two">
-    <div class="phone"><img src="assets/brain-dump.jpg" width="782" height="1690" loading="lazy" alt="Brain dump, titled On your mind, with sorted thoughts and a packing checklist"></div>
+    <div class="phone"><img src="assets/brain-dump.jpg" width="782" height="1699" loading="lazy" alt="Brain dump, with a note about a weekend at the lake: two photos and a short checklist"></div>
     <div>
       <h2>A place for everything else.</h2>
       <p>Not everything needs a time. Drop thoughts, links, photos and files into Brain dump, from the app or the Share button anywhere on your iPhone.</p>
       <p>Minns sorts them for you, and nothing becomes a reminder until you say so.</p>
     </div>
   </div>
+</section>
+
+<section class="day sheet">
   <div class="wrap two flip">
     <div>
-      <h2>Your whole day, in order.</h2>
-      <p>What’s done, what’s next and what can wait, on one calm line.</p>
-      <p>Places work too: “Buy milk when I leave work” rings as you head out.</p>
+      <h2>Your whole&nbsp;day, in&nbsp;order.</h2>
+      <p>See what’s done, what’s next and what can wait in Calendar.</p>
+      <p>Places work too. “Buy milk when I leave work” rings as you head out.</p>
     </div>
-    <div class="phone"><img src="assets/day.jpg" width="782" height="1690" loading="lazy" alt="Your day: two of six reminders done, with Pick up the dry cleaning up next"></div>
+    <div class="phone"><img src="assets/calendar.jpg" width="782" height="1699" loading="lazy" alt="Calendar: a week, and Saturday’s reminders in the colors of the day"></div>
   </div>
 </section>
 
@@ -95,19 +100,19 @@
   </div>
 </section>
 
-<section class="dusk">
+<section class="dusk sheet">
   <div class="wrap">
     <h2>End the day lighter.</h2>
-    <p>Wind down shows what you got done, and moves what’s left to tomorrow morning in one go.</p>
-    <div class="crop"><div class="phone"><img src="assets/wind-down.jpg" width="782" height="1690" loading="lazy" alt="Wind down at night: You took care of five things today"></div></div>
+    <p>Wind down shows what you got done, and moves the rest to tomorrow in one go.</p>
+    <div class="crop"><div class="phone"><img src="assets/wind-down.jpg" width="782" height="1699" loading="lazy" alt="Wind down in the evening, with what got done today"></div></div>
   </div>
 </section>
 
 <section class="night">
   <div class="wrap">
-    <img src="icon.png" width="88" height="88" alt="">
+    <img src="icon-dark.png" width="92" height="92" alt="">
     <h2>Less to hold in your head.</h2>
-    <a class="button light" href="https://apps.apple.com/app/id6821147412">Download on the App Store</a>
+    <a class="button" href="https://apps.apple.com/app/id6821147412">Download on the App Store</a>
   </div>
 </section>
 </main>
